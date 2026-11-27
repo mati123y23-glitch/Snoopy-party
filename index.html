@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snoopy Party - Cubata Berrylicious</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1f1635 0%, #0d0a17 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .canvas-container {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(217, 43, 58, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Animación suave de las luces de fiesta */
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .bulb-a {
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+
+    .bulb-b {
+      animation: twinkle 3.1s infinite ease-in-out 0.8s;
+    }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #e63946, #b81d2a);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(230, 57, 70, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(230, 57, 70, 0.5);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #a09cb0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="canvas-container">
+    <svg id="snoopy-svg" viewBox="0 0 500 500" xmlns="http://w3.org">
+      <defs>
+        <!-- Degradado del cielo nocturno/atardecer -->
+        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1b1438" />
+          <stop offset="55%" stop-color="#4a2545" />
+          <stop offset="100%" stop-color="#8c3b3b" />
+        </linearGradient>
+
+        <!-- Degradado de madera del piso -->
+        <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3b2219" />
+          <stop offset="100%" stop-color="#1f110c" />
+        </linearGradient>
+
+        <!-- Sombra 3D suave para el cuerpo de Snoopy -->
+        <radialGradient id="snoopyShade" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="75%" stop-color="#f0edf5" />
+          <stop offset="100%" stop-color="#cfc8db" />
+        </radialGradient>
+
+        <!-- Reflejo de lentes oscuros -->
+        <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2c2c34" />
+          <stop offset="50%" stop-color="#111115" />
+          <stop offset="100%" stop-color="#050507" />
+        </linearGradient>
+
+        <!-- Brillo cálido para bombillos -->
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+
+      <!-- FONDO: Cielo y ambiente de terraza -->
+      <rect width="500" height="370" fill="url(#skyGrad)" />
+
+      <!-- Luces bokeh desenfocadas al fondo -->
+      <g opacity="0.45" filter="url(#glow)">
+        <circle cx="65" cy="180" r="14" fill="#ffb703" />
+        <circle cx="110" cy="210" r="10" fill="#fb8500" />
+        <circle cx="420" cy="195" r="16" fill="#ffb703" />
+        <circle cx="460" cy="230" r="11" fill="#ff4d6d" />
+        <circle cx="385" cy="240" r="9" fill="#ffd166" />
+        <circle cx="40" cy="245" r="12" fill="#ffd166" />
+      </g>
+
+      <!-- Silueta de sofá/cojines de terraza a la derecha -->
+      <rect x="330" y="275" width="170" height="95" rx="12" fill="#233142" />
+      <rect x="345" y="255" width="55" height="45" rx="10" fill="#e07a5f" transform="rotate(-8 345 255)" />
+      <rect x="405" y="250" width="60" height="48" rx="10" fill="#f2cc8f" transform="rotate(5 405 250)" />
+      <rect x="335" y="300" width="165" height="30" rx="8" fill="#3d5a80" />
+
+      <!-- Puff decorativo a la izquierda -->
+      <ellipse cx="65" cy="335" rx="55" ry="35" fill="#2b2d42" />
+      <path d="M 15 335 Q 65 355 115 335" fill="none" stroke="#e07a5f" stroke-width="4" />
+
+      <!-- Piso de madera -->
+      <rect y="365" width="500" height="135" fill="url(#floorGrad)" />
+      <g stroke="#140a07" stroke-width="2" opacity="0.6">
+        <line x1="0" y1="390" x2="500" y2="390" />
+        <line x1="0" y1="420" x2="500" y2="420" />
+        <line x1="0" y1="455" x2="500" y2="455" />
+        <line x1="120" y1="365" x2="90" y2="500" />
+        <line x1="260" y1="365" x2="260" y2="500" />
+        <line x1="390" y1="365" x2="420" y2="500" />
+      </g>
+
+      <!-- Alfombra boho en el centro -->
+      <polygon points="95,380 405,380 445,465 55,465" fill="#9e2a2b" stroke="#e09f3e" stroke-width="4" />
+      <polygon points="115,390 385,390 415,452 85,452" fill="none" stroke="#fff3b0" stroke-width="2" stroke-dasharray="8,6" />
+
+      <!-- Guirnaldas de luces superiores -->
+      <path d="M -10 40 Q 130 105 270 50 Q 390 95 510 35" fill="none" stroke="#1a1626" stroke-width="3" />
+      <path d="M -10 85 Q 160 140 310 85 Q 420 125 510 75" fill="none" stroke="#1a1626" stroke-width="2.5" />
+
+      <!-- Bombillos brillantes animados -->
+      <g filter="url(#glow)">
+        <circle class="bulb-a" cx="45" cy="63" r="7" fill="#ffd166" />
+        <circle class="bulb-b" cx="105" cy="77" r="7" fill="#ff758f" />
+        <circle class="bulb-a" cx="165" cy="76" r="7" fill="#ffd166" />
+        <circle class="bulb-b" cx="225" cy="64" r="7" fill="#4cc9f0" />
+        <circle class="bulb-a" cx="290" cy="57" r="7" fill="#ffd166" />
+        <circle class="bulb-b" cx="355" cy="72" r="7" fill="#ff758f" />
+        <circle class="bulb-a" cx="420" cy="68" r="7" fill="#ffd166" />
+        <circle class="bulb-b" cx="475" cy="50" r="7" fill="#4cc9f0" />
+        <!-- Segunda fila -->
+        <circle class="bulb-b" cx="80" cy="108" r="5.5" fill="#ffd166" />
+        <circle class="bulb-a" cx="155" cy="115" r="5.5" fill="#4cc9f0" />
+        <circle class="bulb-b" cx="235" cy="107" r="5.5" fill="#ffd166" />
+        <circle class="bulb-a" cx="325" cy="91" r="5.5" fill="#ff758f" />
+        <circle class="bulb-b" cx="405" cy="103" r="5.5" fill="#ffd166" />
+      </g>
+
+      <!-- Sombra de Snoopy en la alfombra -->
+      <ellipse cx="265" cy="432" rx="85" ry="16" fill="#000000" opacity="0.45" />
+
+      <!-- PERSONAJE: SNOOPY -->
+      <g id="snoopy">
+        <!-- Cola -->
+        <path d="M 312 355 Q 340 350 348 362 Q 332 370 312 366 Z" fill="url(#snoopyShade)" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" />
+        <path d="M 332 355 Q 342 356 348 362 Q 338 366 330 364 Z" fill="#111111" />
+
+        <!-- Cuerpo -->
+        <path d="M 225 265 C 205 315, 205 375, 232 400 L 302 400 C 322 375, 318 315, 295 265 Z" fill="url(#snoopyShade)" stroke="#111111" stroke-width="5" />
+
+        <!-- Mancha negra en la espalda -->
+        <path d="M 308 310 C 318 325, 318 350, 306 360 C 296 350, 296 322, 308 310 Z" fill="#111111" />
+
+        <!-- Piernas y pies -->
+        <path d="M 235 400 L 232 418 C 208 418, 200 430, 222 433 L 260 433 L 260 400 Z" fill="url(#snoopyShade)" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 272 400 L 272 433 L 310 433 C 332 430, 324 418, 300 418 L 297 400 Z" fill="url(#snoopyShade)" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+        <!-- Líneas de los dedos de los pies -->
+        <path d="M 224 422 L 222 432 M 236 422 L 235 432 M 286 422 L 286 432 M 299 422 L 300 432" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
+
+        <!-- Collar rojo y dije de frambuesa -->
+        <path d="M 232 258 Q 262 270 292 258 L 296 271 Q 262 283 228 271 Z" fill="#d92b3a" stroke="#111111" stroke-width="4" />
+        <!-- Dije de frambuesa -->
+        <circle cx="242" cy="282" r="7" fill="#e63946" stroke="#111111" stroke-width="2.5" />
+        <path d="M 238 275 L 242 278 L 246 275" fill="none" stroke="#2a9d8f" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- Cabeza -->
+        <path d="M 255 125 C 295 125, 322 155, 318 202 C 315 238, 288 260, 255 260 C 230 260, 215 245, 206 235 C 170 238, 140 222, 140 196 C 140 170, 178 162, 210 162 C 218 138, 234 125, 255 125 Z" fill="url(#snoopyShade)" stroke="#111111" stroke-width="5" />
+
+        <!-- Nariz -->
+        <ellipse cx="144" cy="188" rx="14" ry="10" fill="#111111" />
+        <ellipse cx="140" cy="185" rx="4" ry="2" fill="#ffffff" opacity="0.6" />
+
+        <!-- Ceja -->
+        <path d="M 218 148 Q 228 142 236 148" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
+
+        <!-- Sonrisa -->
+        <path d="M 182 218 Q 212 232 232 212" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+        <path d="M 228 209 Q 234 211 235 216" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Lentes de sol oscuros -->
+        <g id="sunglasses">
+          <!-- Puente y marco -->
+          <path d="M 178 165 L 268 165 L 266 173 L 228 173 L 222 178 L 216 173 L 178 173 Z" fill="#111111" />
+          <!-- Lente izquierdo -->
+          <path d="M 180 168 L 216 168 L 213 194 C 212 200, 185 200, 183 194 Z" fill="url(#glassGrad)" stroke="#111111" stroke-width="3.5" />
+          <!-- Lente derecho -->
+          <path d="M 228 168 L 266 168 L 263 194 C 262 200, 233 200, 231 194 Z" fill="url(#glassGrad)" stroke="#111111" stroke-width="3.5" />
+          <!-- Reflejos en los cristales -->
+          <path d="M 188 172 L 196 172 L 189 192 L 184 192 Z" fill="#ffffff" opacity="0.25" />
+          <path d="M 236 172 L 244 172 L 237 192 L 232 192 Z" fill="#ffffff" opacity="0.25" />
+          <!-- Patilla hacia la oreja -->
+          <path d="M 266 169 L 302 182" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        <!-- Oreja negra -->
+        <path d="M 278 172 C 306 172, 320 215, 306 254 C 296 276, 270 272, 266 246 C 264 218, 266 185, 278 172 Z" fill="#111111" />
+
+        <!-- Brazo izquierdo al costado -->
+        <path d="M 292 288 C 312 315, 312 365, 292 378 C 278 386, 268 372, 276 355" fill="url(#snoopyShade)" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+        <path d="M 284 366 L 284 377 M 292 366 L 292 377" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+      </g>
+
+      <!-- BOTELLA CUBATA BERRYLICIOUS -->
+      <g transform="translate(115, 205) rotate(-14)">
+        <!-- Tapa negra -->
+        <rect x="22" y="0" width="22" height="14" rx="3" fill="#18181b" stroke="#000000" stroke-width="2.5" />
+        <line x1="26" y1="3" x2="26" y2="11" stroke="#3f3f46" stroke-width="1.5" />
+        <line x1="33" y1="3" x2="33" y2="11" stroke="#3f3f46" stroke-width="1.5" />
+        <line x1="40" y1="3" x2="40" y2="11" stroke="#3f3f46" stroke-width="1.5" />
+
+        <!-- Cuello de botella -->
+        <path d="M 23 14 L 18 35 L 48 35 L 43 14 Z" fill="#2b1218" stroke="#111111" stroke-width="2.5" />
+
+        <!-- Cuerpo de la botella -->
+        <path d="M 18 35 C 7 48, 5 62, 5 80 L 5 180 C 5 192, 13 198, 22 198 L 44 198 C 53 198, 61 192, 61 180 L 61 80 C 61 62, 59 48, 48 35 Z" fill="#141418" stroke="#000000" stroke-width="3" />
+
+        <!-- Detalles gráficos de frutos rojos y notas musicales en la etiqueta -->
+        <circle cx="16" cy="58" r="5" fill="#d92b3a" />
+        <circle cx="50" cy="65" r="4.5" fill="#ff4d6d" />
+        <circle cx="15" cy="168" r="5" fill="#d92b3a" />
+        <circle cx="48" cy="162" r="4.5" fill="#e63946" />
+        <path d="M 46 48 L 46 40 L 52 38" fill="none" stroke="#ff4d6d" stroke-width="2" />
+        <path d="M 14 150 L 14 142 L 20 140" fill="none" stroke="#ff4d6d" stroke-width="2" />
+
+        <!-- Texto RFRSH -->
+        <text x="33" y="72" font-size="6.5" font-weight="bold" fill="#d4d4d8" text-anchor="middle" letter-spacing="1.5">RFRSH</text>
+
+        <!-- Letras rojas verticales: CU / BA / TA -->
+        <text x="33" y="96" font-family="Impact, Arial Black, sans-serif" font-size="22" fill="#e63946" text-anchor="middle" letter-spacing="1">CU</text>
+        <text x="33" y="118" font-family="Impact, Arial Black, sans-serif" font-size="22" fill="#e63946" text-anchor="middle" letter-spacing="1">BA</text>
+        <text x="33" y="140" font-family="Impact, Arial Black, sans-serif" font-size="22" fill="#e63946" text-anchor="middle" letter-spacing="1">TA</text>
+
+        <!-- Subtítulo BERRYLICIOUS -->
+        <text x="33" y="153" font-size="5.8" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">BERRYLICIOUS</text>
+        <text x="33" y="163" font-size="4.8" fill="#a1a1aa" text-anchor="middle">5% Alc./vol. CONT. NETO 1.5L</text>
+
+        <!-- Brillo del plástico -->
+        <path d="M 12 55 L 12 175" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.22" stroke-linecap="round" />
+      </g>
+
+      <!-- Brazo y mano derecha de Snoopy sosteniendo la botella -->
+      <path d="M 235 292 C 215 318, 185 325, 162 320 C 146 317, 146 296, 165 296 C 185 296, 202 288, 218 272" fill="url(#snoopyShade)" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 155 302 L 166 302 M 154 310 L 165 310" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <div class="controls">
+    <button class="btn-download" onclick="downloadPNG()">Descargar imagen PNG</button>
+  </div>
+
+  <p class="footer-note">Ilustración vectorial SVG • Snoopy &amp; Cubata Berrylicious</p>
+
+  <script>
+    function downloadPNG() {
+      const svg = document.getElementById('snoopy-svg');
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svg);
+      const canvas = document.createElement('canvas');
+      canvas.width = 1000;
+      canvas.height = 1000;
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = function () {
+        ctx.drawImage(img, 0, 0, 1000, 1000);
+        URL.revokeObjectURL(url);
+        const pngUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = 'snoopy-cubata-berrylicious.png';
+        link.href = pngUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+      img.src = url;
+    }
+  </script>
+
+</body>
+</html>
